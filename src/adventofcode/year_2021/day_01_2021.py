@@ -10,12 +10,13 @@ def _yield_windows(input_file_path: str):
     windows[0] += windows[1] + windows[2]
     windows[1] += windows[2]
 
-    for i, line in enumerate(line_yielder):
-        yield windows[i%3]
-        windows[i%3] = 0
-        windows = [w + int(line) for w in windows]
+    for line in line_yielder:
+        yield windows.pop(0)
+        windows.append(int(line))
+        windows[0] += windows[-1]
+        windows[1] += windows[-1]
 
-    yield windows[(i + 1)%3]
+    yield windows.pop(0)
 
 
 def _count_increases(measurements):
