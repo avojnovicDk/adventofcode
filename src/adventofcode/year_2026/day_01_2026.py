@@ -1,5 +1,6 @@
 from collections import Counter
 from functools import reduce
+from math import prod
 from operator import itemgetter, mul
 
 from adventofcode.registry.decorators import register_solution
@@ -14,12 +15,12 @@ class CounterLeast(Counter):
 
 @register_solution(2026, 1, 1)
 def part_one(input_file_path: str):
-    return reduce(mul, map(itemgetter(0), CounterLeast(int(l.strip()) for l in open(input_file_path).readlines()).most_common(3)))
+    return prod(map(itemgetter(0), CounterLeast(int(l.strip()) for l in open(input_file_path).readlines()).most_common(3)))
 
 
 @register_solution(2026, 1, 2)
 def part_two(input_file_path: str):
-    return reduce(mul, map(itemgetter(0), CounterLeast(int(l.strip()) for l in open(input_file_path).readlines()).least_common(3)))
+    return prod(map(itemgetter(0), CounterLeast(int(l.strip()) for l in open(input_file_path).readlines()).least_common(3)))
 
 
 if __name__ == '__main__':
