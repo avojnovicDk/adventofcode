@@ -10,4 +10,4 @@ def test_part_one():
 
 
 def test_part_two():
-    assert part_two(f"{DIR_NAME}/inputs/day_02.txt") == 'x'
+    assert part_two(f"{DIR_NAME}/inputs/day_02.txt") == 35
